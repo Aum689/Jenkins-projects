@@ -1,0 +1,59 @@
+pipeline {
+    agent any
+
+    environment {
+        // Replace 'your-docker-id' with your actual Docker Hub username
+        DOCKER_USER = 'your-docker-id'
+        IMAGE_NAME  = 'my-first-app'
+        IMAGE_TAG   = "${env.BUILD_NUMBER}" // Uses the Jenkins build number as a version
+        REGISTRY_ID = 'docker-hub-creds'    // The ID you created in Jenkins Credentials
+    }
+
+    stages {
+        stage('Pull Code') {
+            steps {
+                // This pulls code from the repository where this Jenkinsfile lives
+                checkout scm
+                echo "Code pulled successfully!"
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                echo "Running unit tests..."
+                // Example: sh 'npm test' or 'mvn test'
+                sh 'echo "All tests passed!"' 
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    // This builds the image using the Dockerfile in your repo
+                    dockerImage = docker.build("${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}")
+                }
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            steps {
+                script {
+                    // This logs into Docker Hub using your saved credentials and pushes
+                    docker.withRegistry('', REGISTRY_ID) {
+                        dockerImage.push()
+                        dockerImage.push("latest") // Also tag it as latest
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed. Check the logs.'
+        }
+    }
+}
