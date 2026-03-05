@@ -1,9 +1,9 @@
 pipeline {
     agent any
     stages {
-        stage('Step 1: Debug') {
+        stage('Test Phase') {
             steps {
-                echo 'HELLO! If you see this, the pipeline is working!'
+                echo 'THE PIPELINE IS ALIVE'
             }
         }
     }
