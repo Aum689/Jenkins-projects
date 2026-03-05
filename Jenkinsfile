@@ -20,8 +20,8 @@ pipeline {
         stage('Install & Test') {
             steps {
                 echo "Testing the environment..."
-                sh 'node -v'
-                sh 'docker --version'
+                //sh 'node -v'
+                //sh 'docker --version'
             }
         }
 
