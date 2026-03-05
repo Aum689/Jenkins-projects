@@ -1,15 +1,9 @@
 pipeline {
     agent any
     stages {
-        stage('Initialize') {
+        stage('Step 1: Debug') {
             steps {
-                echo 'Stage View should appear now!'
-            }
-        }
-        stage('Check Tools') {
-            steps {
-                sh 'docker --version'
-                sh 'node -v'
+                echo 'HELLO! If you see this, the pipeline is working!'
             }
         }
     }
