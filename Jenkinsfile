@@ -14,12 +14,12 @@ pipeline {
             }
         }
         stage('Install & Test') {
-            steps {
-                echo "Testing the environment..."
-                sh 'node -v'
-                sh 'docker --version'
-            }
-        }
+    steps {
+        echo "Testing the environment..."
+        // sh 'node -v'   <-- remove or comment this out
+        sh 'docker --version'
+    }
+}
         stage('Build Docker Image') {
             steps {
                 script {
