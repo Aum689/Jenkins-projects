@@ -1,11 +1,15 @@
 pipeline {
     agent any
     stages {
-        stage('Testing Jenkins') {
+        stage('Initialize') {
             steps {
-                echo 'If you can see this, the pipeline is finally running!'
-                sh 'node -v'
+                echo 'Stage View should appear now!'
+            }
+        }
+        stage('Check Tools') {
+            steps {
                 sh 'docker --version'
+                sh 'node -v'
             }
         }
     }
