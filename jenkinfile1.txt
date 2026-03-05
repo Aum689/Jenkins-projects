@@ -2,34 +2,33 @@ pipeline {
     agent any
 
     environment {
-        // Replace 'your-docker-id' with your actual Docker Hub username
-        DOCKER_USER = 'your-docker-id'
-        IMAGE_NAME  = 'my-first-app'
-        IMAGE_TAG   = "${env.BUILD_NUMBER}" // Uses the Jenkins build number as a version
-        REGISTRY_ID = 'docker-hub-creds'    // The ID you created in Jenkins Credentials
+        DOCKER_USER = 'aumpradhan116'
+        IMAGE_NAME  = 'node-dynamic-app'
+        // FIX: Using BUILD_NUMBER correctly here
+        IMAGE_TAG   = "${env.BUILD_NUMBER}" 
+        REGISTRY_ID = 'aumpradhan116' 
     }
 
     stages {
         stage('Pull Code') {
             steps {
-                // This pulls code from the repository where this Jenkinsfile lives
                 checkout scm
-                echo "Code pulled successfully!"
+                echo "Dynamic App Code Pulled."
             }
         }
 
-        stage('Run Tests') {
+        stage('Install & Test') {
             steps {
-                echo "Running unit tests..."
-                // Example: sh 'npm test' or 'mvn test'
-                sh 'echo "All tests passed!"' 
+                echo "Simulating environment checks..."
+                // In a real setup, you'd run 'npm install' and 'npm test' here
+                sh 'node -v'
             }
         }
 
         stage('Build Docker Image') {
             steps {
                 script {
-                    // This builds the image using the Dockerfile in your repo
+                    // This builds the image using the new Dockerfile
                     dockerImage = docker.build("${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}")
                 }
             }
@@ -38,22 +37,12 @@ pipeline {
         stage('Push to Docker Hub') {
             steps {
                 script {
-                    // This logs into Docker Hub using your saved credentials and pushes
                     docker.withRegistry('', REGISTRY_ID) {
                         dockerImage.push()
-                        dockerImage.push("latest") // Also tag it as latest
+                        dockerImage.push("latest")
                     }
                 }
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'Pipeline completed successfully!'
-        }
-        failure {
-            echo 'Pipeline failed. Check the logs.'
         }
     }
 }
